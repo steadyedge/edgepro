@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edge Pro: stake planning and session tracking for traders</title>
+<meta name="description" content="Edge Pro plans every stake in your trading session, tracks your results and shows your progress. Runs on your own Windows computer, works offline.">
+<style>
+:root{--bg:#0d0f16;--s1:#151824;--s2:#1c2030;--ln:#2a3046;--tx:#e9ecf6;--mu:#8a92ab;--ac:#8f7cff;--win:#4fd6b5;--loss:#ff7285}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 80% -8%,color-mix(in srgb,var(--ac) 20%,transparent),transparent 60%),radial-gradient(700px 400px at 5% 30%,color-mix(in srgb,var(--win) 9%,transparent),transparent 60%),var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:flex;align-items:center;font-weight:700;font-size:19px;text-decoration:none}
+nav .links{display:flex;gap:20px;margin-left:auto;align-items:center}nav .links a{text-decoration:none;color:var(--mu);font-size:15px}nav .links a:hover{color:var(--tx)}nav .links a.btn{color:#10101a}nav .links a.btn:hover{color:#10101a}
+.btn{display:inline-block;background:var(--ac);color:#10101a;font-weight:600;padding:12px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--ln)}.btn.sm{padding:8px 16px;font-size:14px}
+.hero{padding:70px 0 40px;text-align:center}
+.pill{display:inline-block;border:1px solid var(--ln);color:var(--win);border-radius:99px;padding:4px 14px;font-size:13px;background:var(--s1)}
+h1{font-size:clamp(34px,5.5vw,58px);line-height:1.08;margin:18px auto 16px;max-width:820px;letter-spacing:-1px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--win));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);font-size:19px;max-width:660px;margin:0 auto 28px}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.frame{margin:46px auto 0;max-width:1000px;border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--s1);box-shadow:0 30px 80px #0008}
+.frame .bar{height:34px;background:var(--s2);display:flex;align-items:center;gap:7px;padding:0 14px}.frame .bar i{width:10px;height:10px;border-radius:50%;background:var(--ln)}
+section{padding:70px 0}h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 12px;letter-spacing:-.5px}.lead{color:var(--mu);max-width:640px;margin:0 0 34px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.row{display:grid;grid-template-columns:1fr 1.15fr;gap:46px;align-items:center;margin-bottom:70px}.row.rev{grid-template-columns:1.15fr 1fr}.row.rev .txt{order:2}
+.row h3{font-size:26px;margin:0 0 10px}.row p{color:var(--mu);margin:0 0 14px}
+ul.tick{list-style:none;padding:0;margin:0}ul.tick li{padding:5px 0 5px 28px;position:relative}ul.tick li:before{content:"";position:absolute;left:0;top:13px;width:14px;height:8px;border-left:2px solid var(--win);border-bottom:2px solid var(--win);transform:rotate(-45deg) scale(.9)}
+.shot{border:1px solid var(--ln);border-radius:14px;overflow:hidden;background:var(--s1);box-shadow:0 20px 50px #0007}.shot.narrow{max-width:300px;margin:0 auto}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:24px}
+.card .n{width:34px;height:34px;border-radius:10px;background:var(--s2);display:grid;place-items:center;color:var(--ac);font-weight:700;margin-bottom:12px}.card h4{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mu);font-size:15px}
+.toggle{display:inline-flex;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:4px;margin-bottom:26px}.toggle button{background:none;border:0;color:var(--mu);padding:8px 18px;border-radius:9px;cursor:pointer;font-size:15px}.toggle button.on{background:var(--s2);color:var(--tx)}
+.save{color:var(--win);font-size:12px;margin-left:6px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:880px;margin:0 auto;text-align:left}
+.plan{background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:30px}.plan.hot{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset,0 20px 60px color-mix(in srgb,var(--ac) 18%,transparent)}
+.plan h3{margin:0 0 4px;font-size:22px}.plan .tag{color:var(--mu);font-size:14px;min-height:22px}.price{font-size:46px;font-weight:700;letter-spacing:-1px;margin:14px 0 2px}.price small{font-size:16px;color:var(--mu);font-weight:400}.eq{color:var(--mu);font-size:14px;min-height:22px;margin-bottom:16px}
+.plan .btn{width:100%;text-align:center;margin-top:20px}.plan ul.tick{font-size:15px}
+details{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:600}details p{color:var(--mu);margin:10px 0 0}
+.final{background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 22%,var(--s1)),var(--s1));border:1px solid var(--ln);border-radius:24px;padding:50px 24px;text-align:center}
+footer{border-top:1px solid var(--ln);padding:34px 0 50px;color:var(--mu);font-size:13px}footer p{max-width:880px;margin:0 0 10px}
+.plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:left;margin-bottom:22px}.plan{position:relative}.plan .btn.ghost{border:1px solid var(--ln)}.badge{position:absolute;top:-13px;right:22px;background:var(--win);color:#06201a;font-size:12px;font-weight:700;border-radius:99px;padding:4px 12px}.incl{text-align:left}.steps{padding-left:20px;color:var(--mu);margin:0 0 18px}.steps li{margin-bottom:8px}.steps b{color:var(--tx)}.wal{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px}.wal small{color:var(--mu)}.amt{font-size:30px;font-weight:700;letter-spacing:-.5px}#coin{width:100%;background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:12px;font-size:16px}.warnbox{color:#f3c969;font-size:14px}.wal code{display:block;word-break:break-all;margin:6px 0;font-size:14px}.wal button{background:var(--s1);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:5px 12px;cursor:pointer}.incl h4{margin:0 0 10px}ul.two{columns:2;column-gap:30px}ul.two li{break-inside:avoid}
+@media(max-width:860px){.plans3{grid-template-columns:1fr}ul.two{columns:1}}
+@media(max-width:860px){.row,.row.rev{grid-template-columns:1fr;gap:24px}.row.rev .txt{order:0}.grid3,.plans{grid-template-columns:1fr}nav .links a:not(.btn){display:none}}
+.lg{position:relative;display:inline-block;width:22px;height:30px;margin-right:9px;vertical-align:-6px}.lg b{position:absolute;inset:0;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}.lg .a{background:var(--ac);-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}.lg .b{background:var(--win);-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}
+</style></head><body>
+<!-- ============ EDIT YOUR PRICES AND LINKS HERE ============ -->
+<script>
+const CONFIG={
+  currency:"$",
+  monthly:19.99,          // price per month
+  annualDiscountPct:35,   // % off when paying for a year (yearly price = monthly x 12, minus this %)
+  lifetime:349,           // one-time price
+
+  // Coins you accept. Replace each PASTE-YOUR-ADDRESS-HERE with YOUR wallet address for that coin and network.
+  // Delete the whole line of any coin you do not want to accept.
+  // id = the coin's name on CoinGecko (used for the live price). stable:true = always worth $1 (no live price needed).
+  wallets:[
+    {id:"bitcoin",     symbol:"BTC",  network:"Bitcoin",                 decimals:8, address:"bc1q3peswtjw65q60suucxfsjfu242a6xnrhnjzdez"},
+    {id:"ethereum",    symbol:"ETH",  network:"Ethereum (ERC-20)",       decimals:6, address:"0x89180dC5Edc77234b4070ecE77421697b3E11023"},
+    {id:"tether",      symbol:"USDT", network:"TRON (TRC-20)",           decimals:2, address:"TDLSoDrDMohQRpqS1i5yzGKhfHDq4Cd56w", stable:true},
+    {id:"tether",      symbol:"USDT", network:"BNB Smart Chain (BEP-20)",decimals:2, address:"0x89180dC5Edc77234b4070ecE77421697b3E11023", stable:true},
+    {id:"binancecoin", symbol:"BNB",  network:"BNB Smart Chain (BEP-20)",decimals:5, address:"0x89180dC5Edc77234b4070ecE77421697b3E11023"},
+    {id:"solana",      symbol:"SOL",  network:"Solana",                  decimals:4, address:"Do1wKSGjwUWugEbQDPVRd3x1igym3vrkts8Nh3zF7u8F"}
+  ],
+  tolerancePct:1.5,                 // you accept a payment up to this % under the shown amount (price can move while it confirms)
+  deliveryTime:"within 24 hours",   // what you promise after payment
+  links:{
+    paymentForm:"https://forms.gle/L2wGFJNZNtmiW1Zw9",      // your free Google Form link
+    support:"mailto:strategyedgepro@gmail.com"
+  }
+};
+</script>
+<!-- ======================================================== -->
+<nav><div class="wrap"><a class="brand" href="#top"><div class="lg"><b class="b"></b><b class="a"></b></div><span>Edge Pro</span></a>
+<div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn sm" href="#pricing">Get Edge Pro</a></div></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<span class="pill">Windows app · works offline · your data stays on your computer</span>
+<h1>Know your next stake <em>before</em> the trade starts</h1>
+<p class="sub">Edge Pro plans every stake in your trading session, records your results and shows your progress, so you can stay consistent and stop doing sums in your head.</p>
+<div class="cta"><a class="btn" href="#pricing">Get Edge Pro</a><a class="btn ghost" href="#features">See what it does</a></div>
+<div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/session.jpg" alt="Edge Pro session screen showing the next stake, trade markers and session stats"></div>
+</div></header>
+
+<section id="how"><div class="wrap center"><h2>Simple to use</h2><p class="lead">Set your plan once. Edge Pro does the arithmetic for the rest of the session.</p>
+<div class="grid3" style="text-align:left">
+<div class="card"><div class="n">1</div><h4>Set your plan</h4><p>Enter your balance, how many trades per session, how many wins you need, and the payout. Edge Pro shows the minimum balance you need straight away.</p></div>
+<div class="card"><div class="n">2</div><h4>Follow the stake</h4><p>The next stake is always on screen. Copy it with one click, take the trade, then record the result by hand or let Track mode do it.</p></div>
+<div class="card"><div class="n">3</div><h4>Review your progress</h4><p>Every session lands in your calendar, growth chart and history. Start the next session from your real balance.</p></div>
+</div></div></section>
+
+<section id="features"><div class="wrap">
+<div class="center"><h2>Everything in one tidy desktop app</h2><p class="lead">Built for the way sessions really run: fast, repeatable and easy to review.</p></div>
+
+<div class="row"><div class="txt"><h3>Your next stake, always in view</h3><p>No more guessing after a win or a loss. The session screen shows exactly what to trade next and how far you are from the target.</p>
+<ul class="tick"><li>Big next-stake display with one-click copy</li><li>Preview the stake that follows a win or a loss without recording anything</li><li>Win and loss hotkeys, plus undo</li><li>Choose your trade marker shape: squares, circles, diamonds, stars</li></ul></div>
+<div class="shot"><img src="assets/session.jpg" alt="Session screen" loading="lazy"></div></div>
+
+<div class="row rev"><div class="txt"><h3>A mini panel that stays on top</h3><p>Shrink Edge Pro into a slim panel and park it beside your trading window. Adjust the transparency and keep working.</p>
+<ul class="tick"><li>Always-on-top mini mode with pin and transparency</li><li>Global hotkeys that work while another window is active</li><li>Balance, target, wins left and recent trades at a glance</li></ul></div>
+<div class="shot narrow"><img src="assets/mini.jpg" alt="Edge Pro mini panel" loading="lazy"></div></div>
+
+<div class="row"><div class="txt"><h3>Track mode: fewer clicks</h3><p>Switch Track on and Edge Pro reads the numbers on your own screen: your balance, the payout and the trade-closed result. It never touches your account.</p>
+<ul class="tick"><li>Records wins and losses for you</li><li>Copies the next stake the moment a trade opens</li><li>Warns you if the payout drops below your setting</li><li>Warns you if the stake you entered doesn't match the plan</li><li>Keeps your balance in step with the platform</li></ul></div>
+<div class="card"><h4>How it works</h4><p>Edge Pro looks at the part of your screen where your platform shows these numbers and reads them, the way you would. It does not log in, place trades or send anything over the internet. Designed around the Pocket Option web layout. Windows desktop app only.</p></div></div>
+
+<div class="row rev"><div class="txt"><h3>See how you are really doing</h3><p>Every completed session is saved, so you can look back over days, weeks and months instead of relying on memory.</p>
+<ul class="tick"><li>Profit and loss calendar by month, week and day</li><li>Account growth chart (line or bars)</li><li>Session history with date, amount and result filters</li><li>Delete old history and export to CSV</li></ul></div>
+<div class="shot"><img src="assets/dashboard.jpg" alt="Dashboard with profit and loss calendar and growth chart" loading="lazy"></div></div>
+
+<div class="row"><div class="txt"><h3>Plan your risk before you start</h3><p>Tell Edge Pro how much you are willing to risk and over how many trades. It splits the amount so that a win on any trade gives the same profit, and it tells you the minimum balance your settings need.</p>
+<ul class="tick"><li>Risk planner with the full stake ladder</li><li>Live minimum-balance check for your trades and wins</li><li>Compound or fixed sessions, your choice</li></ul></div>
+<div class="shot"><img src="assets/planner.jpg" alt="Risk planner" loading="lazy"></div></div>
+
+<div class="row rev"><div class="txt"><h3>A compound calculator, built in</h3><p>See how a balance could grow with deposits, withdrawals and different compounding periods, with daily, monthly and yearly breakdowns. A planning tool, not a promise.</p>
+<ul class="tick"><li>Deposits, withdrawals and yearly increases</li><li>Daily, weekly, monthly, quarterly and yearly compounding</li><li>Chart and full breakdown table</li></ul></div>
+<div class="shot"><img src="assets/compound.jpg" alt="Compound calculator" loading="lazy"></div></div>
+
+<div class="row"><div class="txt"><h3>Share your day</h3><p>Turn any day's result into a clean picture card to download or copy, whether it was a good day or a hard one.</p>
+<ul class="tick"><li>One click, PNG image</li><li>Pick any date</li><li>Four themes: dark, light, ocean and sunset</li></ul></div>
+<div class="shot narrow"><img src="assets/sharecard.jpg" alt="Daily result share card" loading="lazy"></div></div>
+</div></section>
+
+<section id="pricing"><div class="wrap center"><h2>Choose how you want to pay</h2><p class="lead">Pay monthly, save with a yearly plan, or pay once and keep it. Every plan includes everything below.</p>
+<div class="plans3">
+<div class="plan"><h3>Monthly</h3><div class="tag">Flexible, cancel any time</div><div class="price"><span data-m></span><small> / month</small></div><div class="eq">Billed every month</div><a class="btn ghost" data-plan="monthly" href="#pay">Choose monthly</a></div>
+<div class="plan hot"><div class="badge" data-badge></div><h3>Yearly</h3><div class="tag">Best value for regular traders</div><div class="price"><span data-y></span><small> / year</small></div><div class="eq" data-yeq></div><a class="btn" data-plan="yearly" href="#pay">Choose yearly</a></div>
+<div class="plan"><h3>Lifetime</h3><div class="tag">Pay once, no renewals</div><div class="price"><span data-l></span></div><div class="eq">One payment, yours to keep</div><a class="btn ghost" data-plan="lifetime" href="#pay">Choose lifetime</a></div>
+</div>
+<div class="card incl"><h4>Included in every plan</h4><ul class="tick two">
+<li>Edge Pro desktop app for Windows</li><li>Session manager, mini panel and hotkeys</li><li>Track mode</li><li>Dashboard, calendar, history and share cards</li><li>Risk planner and compound calculator</li><li>Works offline once activated</li><li>Software updates (edit to match your policy)</li><li>Members-only videos, tips and tricks</li><li>Support and one-on-one requests (edit to match what you offer)</li><li>Your license key by email right after payment</li></ul></div>
+</div></section>
+
+<section id="pay" style="display:none"><div class="wrap" style="max-width:820px"><div class="card">
+<h2 style="font-size:28px">Pay with crypto</h2>
+<p class="lead" style="margin-bottom:18px">You chose <b data-plan-name></b> (<b data-plan-usd></b>). Pick a coin and we work out the amount from the live price. You get your license key <span data-delivery></span>.</p>
+<label style="display:block;color:var(--mu);margin-bottom:6px">1. Choose the coin you want to pay with</label>
+<select id="coin"></select>
+<div id="quote" class="wal" style="margin-top:14px"></div>
+<ol class="steps" start="2">
+<li><b>Send</b> at least the amount shown to the address shown, using the network shown. A different network will lose your money.</li>
+<li><b>Copy your transaction ID</b> (also called hash) from your wallet after sending.</li>
+<li><b>Fill in the short form</b> with your email, the plan, the coin and the transaction ID.</li>
+<li><b>Get your key.</b> We check the payment on the blockchain and email your license key and download link.</li>
+</ol>
+<a class="btn" data-link="paymentForm" href="#" target="_blank" rel="noopener">I have paid: open the form</a>
+<p style="color:var(--mu);font-size:13px;margin:14px 0 0">Prices of coins move, so the amount refreshes every minute. We accept payments up to <span data-tol></span>% below the amount shown, to allow for price movement while your payment confirms. Crypto payments cannot be reversed, so double-check the address and network. Questions? <a data-link="support" href="#">Contact us</a>.</p>
+</div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px"><div class="center"><h2>Questions</h2></div>
+<details><summary>Do I need internet to use Edge Pro?</summary><p>No. Once installed and activated with your license key, Edge Pro works offline. You only need internet to buy, download, renew and check for updates.</p></details>
+<details><summary>Does Edge Pro place trades for me?</summary><p>No. Edge Pro never logs in to your platform or places trades. It tells you the stake from your plan, and Track mode only reads numbers shown on your own screen.</p></details>
+<details><summary>Which platforms does Track mode work with?</summary><p>It is built around the Pocket Option web layout in a desktop browser. Everything else in the app works with any platform, because you can record results by hand.</p></details>
+<details><summary>How do I pay, and how do I get my license key?</summary><p>Choose a plan, send the amount in USDT to the address shown, then fill in the short form with your email and transaction ID. After the payment is confirmed on the blockchain, your license key and download link are emailed to you. Paste the key into Edge Pro once when you first open it.</p></details>
+<details><summary>What happens when a monthly or yearly plan ends?</summary><p>Edge Pro asks for a renewed key. Your history and settings stay safely on your computer, and they are there again as soon as you renew.</p></details>
+<details><summary>Can I switch plans?</summary><p>Yes. Choose the new plan and you will receive a new key to paste into Settings, License.</p></details>
+<details><summary>How do I move to a new computer?</summary><p>Use Settings, Export backup on the old computer, install Edge Pro on the new one, enter your license key and use Import backup.</p></details>
+<details><summary>Can I get a refund?</summary><p>Crypto payments cannot be reversed, so please check the address and network carefully. Edit this answer with your refund policy.</p></details>
+</div></section>
+
+<section><div class="wrap"><div class="final"><h2>Take the guesswork out of your sessions</h2><p class="lead" style="margin:0 auto 24px">Get Edge Pro and have your plan on screen from your very next session.</p><a class="btn" href="#pricing">Get Edge Pro</a></div></div></section>
+
+<footer><div class="wrap">
+<p><b>Important:</b> Edge Pro is a stake-planning and tracking tool. It does not give trading signals or advice and cannot guarantee profits. Trading binary options and similar products carries a high risk of losing all the money you put in. Only trade money you can afford to lose.</p>
+<p>Edge Pro is not affiliated with, endorsed by or connected to any trading platform. Platform names belong to their owners. Compound calculator results are estimates for planning only.</p>
+<p>&copy; <span id="yr"></span> Edge Pro &middot; <a data-link="support" href="#">Contact</a> &middot; <a href="#">Terms</a> &middot; <a href="#">Privacy</a></p></div></footer>
+
+<script>
+(function(){
+  var C=CONFIG,plan="yearly",P={},PT=0,src="";
+  var BIN={bitcoin:"BTCUSDT",ethereum:"ETHUSDT",binancecoin:"BNBUSDT",solana:"SOLUSDT",ripple:"XRPUSDT"};
+  function money(n){n=Math.round(n*100)/100;return C.currency+n.toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+  var yearly=C.monthly*12*(1-C.annualDiscountPct/100);
+  var plans={monthly:{name:"Monthly plan",amt:C.monthly},yearly:{name:"Yearly plan",amt:yearly},lifetime:{name:"Lifetime plan",amt:C.lifetime}};
+  function q(x){return document.querySelector(x)}
+  q('[data-m]').textContent=money(C.monthly);q('[data-y]').textContent=money(yearly);
+  q('[data-yeq]').textContent=money(yearly/12)+" a month, "+C.annualDiscountPct+"% less than monthly";
+  q('[data-badge]').textContent=C.annualDiscountPct>0?"Save "+C.annualDiscountPct+"%":"Best value";
+  q('[data-l]').textContent=money(C.lifetime);q('[data-delivery]').textContent=C.deliveryTime;q('[data-tol]').textContent=C.tolerancePct;
+  document.querySelectorAll('[data-link=paymentForm]').forEach(function(a){a.href=C.links.paymentForm});
+  document.querySelectorAll('[data-link=support]').forEach(function(a){a.href=C.links.support});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  var sel=q('#coin');
+  C.wallets.forEach(function(w,i){var o=document.createElement('option');o.value=i;o.textContent=w.symbol+" on "+w.network;sel.appendChild(o)});
+
+  async function prices(){
+    if(Date.now()-PT<45000&&Object.keys(P).length)return P;
+    var ids=[],out={};C.wallets.forEach(function(w){if(!w.stable&&ids.indexOf(w.id)<0)ids.push(w.id)});
+    if(!ids.length)return P;
+    try{var r=await fetch('https://api.coingecko.com/api/v3/simple/price?ids='+ids.join(',')+'&vs_currencies=usd');var j=await r.json();ids.forEach(function(i){if(j[i]&&j[i].usd)out[i]=j[i].usd});src="CoinGecko"}catch(e){}
+    for(var k=0;k<ids.length;k++){var i=ids[k];if(out[i]||!BIN[i])continue;
+      try{var r2=await fetch('https://api.binance.com/api/v3/ticker/price?symbol='+BIN[i]);var j2=await r2.json();if(j2.price){out[i]=parseFloat(j2.price);src=src&&src!=="Binance"?src+" and Binance":"Binance"}}catch(e){}}
+    P=out;PT=Date.now();return P}
+
+  function copy(btn,text,label){if(navigator.clipboard)navigator.clipboard.writeText(text);btn.textContent="Copied";setTimeout(function(){btn.textContent=label},1800)}
+  function ceilTo(x,d){var m=Math.pow(10,d);return Math.ceil(x*m-1e-9)/m}
+  async function show(){
+    var w=C.wallets[sel.value||0],box=q('#quote'),usd=plans[plan].amt;if(!w){box.textContent="No coins are set up yet.";return}
+    var amount=null,note="";
+    if(w.stable){amount=ceilTo(usd,2);note="1 "+w.symbol+" is worth $1, so no price lookup is needed."}
+    else{box.innerHTML='<small>Getting the live price...</small>';var p=await prices();
+      if(p[w.id]){amount=ceilTo(usd/p[w.id],w.decimals);note="Price used: 1 "+w.symbol+" = $"+p[w.id].toLocaleString(undefined,{maximumFractionDigits:6})+" ("+src+", "+new Date().toLocaleTimeString()+"). Refreshes every minute."}}
+    if(amount===null){box.innerHTML='<div class="warnbox">The live price could not be loaded right now. Please wait a minute and try again, or choose USDT, which does not need a price lookup.</div>';return}
+    var unset=/^PASTE/.test(w.address);
+    box.innerHTML='<small>Send at least</small><div class="amt"><span></span> '+w.symbol+'</div><button type="button" class="ca">Copy amount</button><small style="display:block;margin-top:10px">'+note+'</small><small style="display:block;margin-top:12px">To this address, on the <b>'+w.network+'</b> network:</small><code></code><button type="button" class="cd">Copy address</button>'+(unset?'<div class="warnbox" style="margin-top:8px">Preview only: the owner has not added a wallet address for this coin yet.</div>':'');
+    box.querySelector('.amt span').textContent=amount.toFixed(w.decimals);box.querySelector('code').textContent=w.address;
+    box.querySelector('.ca').onclick=function(e){copy(e.target,amount.toFixed(w.decimals),"Copy amount")};
+    box.querySelector('.cd').onclick=function(e){copy(e.target,w.address,"Copy address")}}
+
+  sel.onchange=show;
+  setInterval(function(){if(q('#pay').style.display==='block'){PT=0;show()}},60000);
+  document.querySelectorAll('[data-plan]').forEach(function(btn){btn.onclick=function(e){e.preventDefault();plan=btn.dataset.plan;
+    q('[data-plan-name]').textContent=plans[plan].name;q('[data-plan-usd]').textContent=money(plans[plan].amt);
+    var s=q('#pay');s.style.display='block';s.scrollIntoView({behavior:'smooth'});show()}});
+})();
+</script>
+</body></html>
