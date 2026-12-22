@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edge Pro: stake planning and session tracking for traders</title>
-<meta name="description" content="Edge Pro plans every stake in your trading session, tracks your results and shows your progress. Runs on your own Windows computer, works offline.">
+<title>Edge Pro: trade with a plan. Stake planning, risk control and trade tracking</title>
+<script>document.documentElement.className+=' js'</script>
+<meta name="description" content="Edge Pro works out every stake, checks the balance your plan needs, warns you before a loss breaks your limit and records every result. Works offline on your own computer.">
 <style>
 :root{--bg:#0d0f16;--s1:#151824;--s2:#1c2030;--ln:#2a3046;--tx:#e9ecf6;--mu:#8a92ab;--ac:#8f7cff;--win:#4fd6b5;--loss:#ff7285}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -42,14 +43,45 @@ footer{border-top:1px solid var(--ln);padding:34px 0 50px;color:var(--mu);font-s
 @media(max-width:860px){.plans3{grid-template-columns:1fr}ul.two{columns:1}}
 @media(max-width:860px){.row,.row.rev{grid-template-columns:1fr;gap:24px}.row.rev .txt{order:0}.grid3,.plans{grid-template-columns:1fr}nav .links a:not(.btn){display:none}}
 .lg{position:relative;display:inline-block;width:22px;height:30px;margin-right:9px;vertical-align:-6px}.lg b{position:absolute;inset:0;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}.lg .a{background:var(--ac);-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}.lg .b{background:var(--win);-webkit-mask-image:url(data:image/png;base64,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);mask-image:url(data:image/png;base64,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)}
+
+.rv{opacity:1}.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.js .rv.in{opacity:1;transform:none}
+.stage{position:relative;max-width:1000px;margin:46px auto 0}.stage .frame{margin:0 auto}
+.chips{display:contents}
+.chip{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--s1) 93%,transparent);backdrop-filter:blur(8px);border:1px solid var(--ln);border-radius:14px;padding:10px 14px;box-shadow:0 14px 34px #000a;text-align:left;max-width:255px;animation:floaty var(--t,7s) ease-in-out var(--d,0s) infinite}
+.chip i{font-style:normal;font-size:21px;width:38px;height:38px;border-radius:10px;background:var(--s2);display:grid;place-items:center;flex:none}
+.chip b{display:block;font-size:14px;line-height:1.2}.chip small{display:block;color:var(--mu);font-size:12px;line-height:1.35;margin-top:2px}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) * -1))}}
+.c1{left:-78px;top:5%;--t:7s;--d:0s;--r:-1.2deg}.c2{left:-96px;top:37%;--t:8.5s;--d:-2s;--r:1deg}.c3{left:-58px;top:69%;--t:7.5s;--d:-4s;--r:-1deg}
+.c4{right:-78px;top:11%;--t:8s;--d:-1s;--r:1.2deg}.c5{right:-102px;top:44%;--t:9s;--d:-3s;--r:-1deg}.c6{right:-64px;top:75%;--t:7s;--d:-5s;--r:1deg}
+@media(max-width:1180px){.c1,.c2,.c3{left:-6px}.c4,.c5,.c6{right:-6px}.chip{max-width:215px;padding:8px 11px}}
+@keyframes floatysm{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:860px){.chips{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin-top:20px}.chip{position:static;max-width:none;animation-name:floatysm;animation-duration:5s}}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:22px;color:var(--mu);font-size:14px}.trust span:before{content:"✓";color:var(--win);margin-right:7px;font-weight:700}
+.ticker{overflow:hidden;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:var(--s1);margin-top:70px}
+.ticker .track{display:flex;width:max-content;animation:tick 50s linear infinite}.ticker:hover .track{animation-play-state:paused}
+.ticker span{padding:16px 26px;color:var(--mu);font-weight:600;white-space:nowrap}.ticker span:before{content:"◆";color:var(--ac);margin-right:26px;font-size:10px;vertical-align:2px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:left}
+.vcard{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.vcard:hover{transform:translateY(-5px);border-color:var(--ac);box-shadow:0 18px 40px color-mix(in srgb,var(--ac) 16%,transparent)}
+.vcard i{font-style:normal;font-size:22px;width:44px;height:44px;border-radius:12px;background:var(--s2);display:grid;place-items:center;margin-bottom:12px}
+.vcard h4{margin:0 0 6px;font-size:17px}.vcard p{margin:0;color:var(--mu);font-size:14.5px;line-height:1.55}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.pair .shot{box-shadow:0 16px 40px #0008}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}.xgrid .card{padding:20px}
+.kicker{color:var(--ac);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+@media(max-width:980px){.vgrid{grid-template-columns:repeat(2,1fr)}.xgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.vgrid,.pair{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style></head><body>
 <!-- ============ EDIT YOUR PRICES AND LINKS HERE ============ -->
 <script>
 const CONFIG={
   currency:"$",
   monthly:19.99,          // price per month
-  annualDiscountPct:35,   // % off when paying for a year (yearly price = monthly x 12, minus this %)
+  annualDiscountPct:30,   // % off when paying for a year (yearly price = monthly x 12, minus this %)
   lifetime:349,           // one-time price
+  platformText:"Windows app",   // shown at the top of the page. Change to "Windows, Mac and Linux" when those versions are ready
+  platformFaq:"Edge Pro runs on Windows today. Mac and Linux versions are coming soon.",   // the answer to the computers question in the FAQ
 
   // Coins you accept. Replace each PASTE-YOUR-ADDRESS-HERE with YOUR wallet address for that coin and network.
   // Delete the whole line of any coin you do not want to accept.
@@ -66,7 +98,7 @@ const CONFIG={
   deliveryTime:"within 24 to 48 hours",   // what you promise after payment
   links:{
     paymentForm:"https://docs.google.com/forms/d/e/1FAIpQLSeKptkymz3235zVo6ooy8xcspAeuuu5MXymVh9W7HyjcRATbQ/viewform?usp=header",      // your free Google Form link
-    support:"mailto:strategyedgepro@gmail.com"
+    support:"mailto:support.steadyedge@gmail.com"
   }
 };
 </script>
@@ -75,50 +107,74 @@ const CONFIG={
 <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn sm" href="#pricing">Get Edge Pro</a></div></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-<span class="pill">Windows app · works offline · your data stays on your computer</span>
+<span class="pill" data-platform></span>
 <h1>Trade with a plan. <em>Stay in control</em> of every session.</h1>
-<p class="sub">Edge Pro calculates every stake, records every result and tracks your progress automatically, so each session follows your rules instead of your emotions.</p>
-<div class="cta"><a class="btn" href="#pricing">Get Edge Pro</a><a class="btn ghost" href="#features">See what it does</a></div>
-<div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/session.jpg" alt="Edge Pro session screen showing the next stake, trade markers and session stats"></div>
+<p class="sub">Edge Pro works out every stake, checks the balance your plan needs, warns you before a loss breaks your limit and records every result, so each session follows your rules instead of your emotions.</p>
+<div class="cta"><a class="btn" href="#pricing">Get Edge Pro</a><a class="btn ghost" href="#features">See how it helps</a></div>
+<div class="trust"><span>Never places trades for you</span><span>Works offline once activated</span><span>Your records stay on your computer</span></div>
+<div class="stage rv"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/session.jpg" alt="Edge Pro session screen with the next stake, stake ladder and session limits"></div>
+<div class="chips">
+<div class="chip c1"><i>🧮</i><div><b>Stake plan</b><small>Every stake worked out for you</small></div></div>
+<div class="chip c2"><i>💰</i><div><b>Minimum balance</b><small>Know what your plan needs first</small></div></div>
+<div class="chip c3"><i>📈</i><div><b>Compounding</b><small>Grow only the capital you choose to risk</small></div></div>
+<div class="chip c4"><i>🛡️</i><div><b>Stop-loss alert</b><small>Warned before a stake breaks your limit</small></div></div>
+<div class="chip c5"><i>🎯</i><div><b>Daily target alert</b><small>Told the moment today's goal is reached</small></div></div>
+<div class="chip c6"><i>⚡</i><div><b>Auto-record</b><small>Track mode logs your wins and losses</small></div></div>
+</div></div>
 </div></header>
 
-<section id="how"><div class="wrap center"><h2>Simple to use</h2><p class="lead">Set your plan once. Edge Pro does the arithmetic for the rest of the session.</p>
+<div class="ticker" aria-hidden="true"><div class="track" id="trk"><div style="display:flex"><span>Plan every stake</span><span>Know your minimum balance</span><span>Risk only what you choose</span><span>Stop-loss warnings</span><span>Daily target alerts</span><span>Record trades automatically</span><span>Copy the next stake instantly</span><span>Review every session</span><span>Compound with control</span></div><div style="display:flex"><span>Plan every stake</span><span>Know your minimum balance</span><span>Risk only what you choose</span><span>Stop-loss warnings</span><span>Daily target alerts</span><span>Record trades automatically</span><span>Copy the next stake instantly</span><span>Review every session</span><span>Compound with control</span></div></div></div>
+
+<section id="why"><div class="wrap center"><div class="kicker rv">What it does for your trading</div><h2 class="rv">Built to keep every session disciplined</h2><p class="lead rv">Most losses come from sessions that drift away from the plan. Edge Pro keeps the plan in front of you, and warns you when you are about to leave it.</p>
+<div class="vgrid">
+<div class="vcard rv"><i>🧮</i><h4>Every stake planned</h4><p>Set your balance, trades per session and wins needed. Edge Pro works out each stake, including the stake that recovers a loss, in a moment.</p></div>
+<div class="vcard rv"><i>💰</i><h4>Minimum balance check</h4><p>See the balance your plan needs before the first trade. The buttons stay locked until your settings can really support it.</p></div>
+<div class="vcard rv"><i>🎚️</i><h4>Risk only part of it</h4><p>Choose a risk amount smaller than your balance. Sessions, stakes and compounding use only that amount.</p></div>
+<div class="vcard rv"><i>🛡️</i><h4>Stop-loss warnings</h4><p>A popup and a sound before a stake would break your loss limit. Stop there, or continue with your eyes open.</p></div>
+<div class="vcard rv"><i>🎯</i><h4>Daily target alerts</h4><p>Told every time today's profit target is reached, and reminded if you keep trading past it.</p></div>
+<div class="vcard rv"><i>⚡</i><h4>Results recorded for you</h4><p>Track mode reads your platform's balance, payout and trade result on your own screen and logs each trade for you.</p></div>
+<div class="vcard rv"><i>📋</i><h4>Next stake, instantly</h4><p>Copy the next stake in one click, even while a trade is running, so you never type a wrong amount.</p></div>
+<div class="vcard rv"><i>📊</i><h4>Honest records</h4><p>Every session is saved in a calendar, history and growth chart, so you review what really happened.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap center"><h2 class="rv">Simple to use</h2><p class="lead rv">Set your plan once. Edge Pro does the arithmetic and the watching for the rest of the session.</p>
 <div class="grid3" style="text-align:left">
-<div class="card"><div class="n">1</div><h4>Set your plan</h4><p>Enter your balance, how many trades per session, how many wins you need, and the payout. Edge Pro shows the minimum balance you need straight away.</p></div>
-<div class="card"><div class="n">2</div><h4>Follow the stake</h4><p>The next stake is always on screen. Copy it with one click, take the trade, then record the result by hand or let Track mode do it.</p></div>
-<div class="card"><div class="n">3</div><h4>Review your progress</h4><p>Every session lands in your calendar, growth chart and history. Start the next session from your real balance.</p></div>
+<div class="card rv"><div class="n">1</div><h4>Set your plan</h4><p>Enter your balance, the amount you want to risk, trades per session, wins needed and payout. The minimum balance your plan needs shows straight away.</p></div>
+<div class="card rv"><div class="n">2</div><h4>Follow the stake</h4><p>The next stake is always on screen. Copy it, take the trade, then record the result by hand or let Track mode do it.</p></div>
+<div class="card rv"><div class="n">3</div><h4>Stay inside your limits</h4><p>Get a warning before a stake breaks your stop-loss and an alert when today's target is reached. Review the day in your records.</p></div>
 </div></div></section>
 
 <section id="features"><div class="wrap">
-<div class="center"><h2>Everything in one tidy desktop app</h2><p class="lead">Built for the way sessions really run: fast, repeatable and easy to review.</p></div>
+<div class="center rv"><div class="kicker">Inside the app</div><h2>The tools that protect your capital</h2><p class="lead">Each one is there to answer a real trading question: how much, how much can I lose, and when do I stop.</p></div>
 
-<div class="row"><div class="txt"><h3>Your next stake, always in view</h3><p>No more guessing after a win or a loss. The session screen shows exactly what to trade next and how far you are from the target.</p>
-<ul class="tick"><li>Big next-stake display with one-click copy</li><li>Preview the stake that follows a win or a loss without recording anything</li><li>Win and loss hotkeys, plus undo</li><li>Choose your trade marker shape: squares, circles, diamonds, stars</li></ul></div>
-<div class="shot"><img src="assets/session.jpg" alt="Session screen" loading="lazy"></div></div>
+<div class="row"><div class="txt rv"><h3>Every stake planned, every session on track</h3><p>No guessing after a win or a loss. The session screen shows exactly what to trade next and how far you are from your target and your limit.</p>
+<ul class="tick"><li>Next stake with one-click copy and a preview of the stake after a win or a loss</li><li>Stake ladder that shows where you are in the session</li><li>Session target and maximum loss always on screen</li><li>Warning when a stake falls below your platform's minimum</li><li>Win and loss hotkeys, plus undo</li></ul></div>
+<div class="shot rv"><img src="assets/session.jpg" alt="Session screen" loading="lazy"></div></div>
 
-<div class="row rev"><div class="txt"><h3>A mini panel that stays on top</h3><p>Shrink Edge Pro into a slim panel and park it beside your trading window. Adjust the transparency and keep working.</p>
-<ul class="tick"><li>Always-on-top mini mode with pin and transparency</li><li>Global hotkeys that work while another window is active</li><li>Balance, target, wins left and recent trades at a glance</li></ul></div>
-<div class="shot narrow"><img src="assets/mini.jpg" alt="Edge Pro mini panel" loading="lazy"></div></div>
+<div class="row rev"><div class="txt rv"><h3>Know your numbers before you risk a cent</h3><p>Tell Edge Pro how much you are willing to risk and over how many trades. It splits the amount so a win on any trade gives the same profit, and shows the minimum balance your plan needs.</p>
+<ul class="tick"><li>Risk planner with the full stake ladder</li><li>Risk amount: use only part of your balance for the session</li><li>Live minimum-balance check as you change your settings</li><li>Compound or fixed sessions, your choice</li></ul></div>
+<div class="shot rv"><img src="assets/planner.jpg" alt="Risk planner" loading="lazy"></div></div>
 
-<div class="row"><div class="txt"><h3>Track mode: fewer clicks</h3><p>Switch Track on and Edge Pro reads the numbers on your own screen: your balance, the payout and the trade-closed result. It never touches your account.</p>
-<ul class="tick"><li>Records wins and losses for you</li><li>Copies the next stake the moment a trade opens</li><li>Warns you if the payout drops below your setting</li><li>Warns you if the stake you entered doesn't match the plan</li><li>Keeps your balance in step with the platform</li></ul></div>
-<div class="card"><h4>How it works</h4><p>Edge Pro looks at the part of your screen where your platform shows these numbers and reads them, the way you would. It does not log in, place trades or send anything over the internet. Designed around the Pocket Option web layout. Windows desktop app only.</p></div></div>
+<div class="rv" id="alerts" style="margin-bottom:70px"><div class="center"><h3 style="font-size:28px;margin:0 0 8px">Alerts that keep you disciplined</h3><p class="lead" style="margin-bottom:26px">Two popups you will be glad you saw, each with a sound you choose from five options.</p></div>
+<div class="pair"><div><div class="shot"><img src="assets/alert-stop.jpg" alt="Stop-loss warning popup" loading="lazy"></div><p style="color:var(--mu);margin:12px 4px 0"><b style="color:var(--tx)">Stop-loss warning.</b> It appears before a stake would take your loss past your limit. End the session, or continue and keep getting reminders.</p></div>
+<div><div class="shot"><img src="assets/alert-daily.jpg" alt="Daily target popup" loading="lazy"></div><p style="color:var(--mu);margin:12px 4px 0"><b style="color:var(--tx)">Daily target reached.</b> It appears every time today's profit reaches your goal. Stop for the day, or carry on with a blinking reminder.</p></div></div></div>
 
-<div class="row rev"><div class="txt"><h3>See how you are really doing</h3><p>Every completed session is saved, so you can look back over days, weeks and months instead of relying on memory.</p>
-<ul class="tick"><li>Profit and loss calendar by month, week and day</li><li>Account growth chart (line or bars)</li><li>Session history with date, amount and result filters</li><li>Delete old history and export to CSV</li></ul></div>
-<div class="shot"><img src="assets/dashboard.jpg" alt="Dashboard with profit and loss calendar and growth chart" loading="lazy"></div></div>
+<div class="row"><div class="txt rv"><h3>Hands-free recording with Track mode</h3><p>Park the slim mini panel beside your trading window. Switch Track on and Edge Pro reads your platform's balance, payout and trade results on your own screen. It never logs in or places trades.</p>
+<ul class="tick"><li>Records wins and losses automatically</li><li>Copies the next stake the moment a trade opens</li><li>Warns you if the payout drops below your setting</li><li>Warns you if the stake you placed is not the planned stake</li><li>Always-on-top mini panel with transparency and global hotkeys</li></ul></div>
+<div class="shot narrow rv"><img src="assets/mini.jpg" alt="Edge Pro mini panel" loading="lazy"></div></div>
 
-<div class="row"><div class="txt"><h3>Plan your risk before you start</h3><p>Tell Edge Pro how much you are willing to risk and over how many trades. It splits the amount so that a win on any trade gives the same profit, and it tells you the minimum balance your settings need.</p>
-<ul class="tick"><li>Risk planner with the full stake ladder</li><li>Live minimum-balance check for your trades and wins</li><li>Compound or fixed sessions, your choice</li></ul></div>
-<div class="shot"><img src="assets/planner.jpg" alt="Risk planner" loading="lazy"></div></div>
+<div class="row rev"><div class="txt rv"><h3>See how you are really doing</h3><p>Every completed session is saved, so you can look back over days, weeks and months instead of relying on memory.</p>
+<ul class="tick"><li>Profit and loss calendar by month, week and day</li><li>Account growth chart</li><li>Session history with date, amount and result filters</li><li>Export to CSV, back up and restore your data</li></ul></div>
+<div class="shot rv"><img src="assets/dashboard.jpg" alt="Dashboard with profit and loss calendar and growth chart" loading="lazy"></div></div>
 
-<div class="row rev"><div class="txt"><h3>A compound calculator, built in</h3><p>See how a balance could grow with deposits, withdrawals and different compounding periods, with daily, monthly and yearly breakdowns. A planning tool, not a promise.</p>
-<ul class="tick"><li>Deposits, withdrawals and yearly increases</li><li>Daily, weekly, monthly, quarterly and yearly compounding</li><li>Chart and full breakdown table</li></ul></div>
-<div class="shot"><img src="assets/compound.jpg" alt="Compound calculator" loading="lazy"></div></div>
+<div class="row"><div class="txt rv"><h3>Plan growth with the compound calculator</h3><p>See how a balance could grow with deposits, withdrawals and different compounding periods, with daily, monthly and yearly breakdowns. A planning tool, not a promise.</p>
+<ul class="tick"><li>Deposits, withdrawals and yearly increases</li><li>Daily to yearly compounding</li><li>Chart and full breakdown table</li></ul></div>
+<div class="shot rv"><img src="assets/compound.jpg" alt="Compound calculator" loading="lazy"></div></div>
 
-<div class="row"><div class="txt"><h3>Share your day</h3><p>Turn any day's result into a clean picture card to download or copy, whether it was a good day or a hard one.</p>
-<ul class="tick"><li>One click, PNG image</li><li>Pick any date</li><li>Four themes: dark, light, ocean and sunset</li></ul></div>
-<div class="shot narrow"><img src="assets/sharecard.jpg" alt="Daily result share card" loading="lazy"></div></div>
+<div class="center rv" style="margin:10px 0 24px"><div class="kicker">And a few extras</div><h3 style="font-size:24px;margin:0">Small touches that make it nicer to use</h3></div>
+<div class="xgrid"><div class="card rv"><h4 style="margin:0 0 6px">Share your day</h4><p style="margin:0 0 12px;color:var(--mu);font-size:14.5px">Turn any day's result into a picture card, in eight styles.</p><img src="assets/cards.jpg" alt="Share cards" loading="lazy" style="border-radius:10px"></div>
+<div class="card rv"><h4 style="margin:0 0 6px">Celebrations</h4><p style="margin:0;color:var(--mu);font-size:14.5px">Optional confetti, fireworks, coin rain, balloons or sparkles when a session ends in profit, with sounds you can switch off.</p></div>
+<div class="card rv"><h4 style="margin:0 0 6px">Made your way</h4><p style="margin:0;color:var(--mu);font-size:14.5px">Dark, light, ocean and sunset themes, your choice of trade markers, and alert sounds you pick from five options each.</p></div></div>
 </div></section>
 
 <section id="pricing"><div class="wrap center"><h2>Choose how you want to pay</h2><p class="lead">Pay monthly, save with a yearly plan, or pay once and keep it. Every plan includes everything below.</p>
@@ -128,7 +184,7 @@ const CONFIG={
 <div class="plan"><h3>Lifetime</h3><div class="tag">Pay once, no renewals</div><div class="price"><span data-l></span></div><div class="eq">One payment, yours to keep</div><a class="btn ghost" data-plan="lifetime" href="#pay">Choose lifetime</a></div>
 </div>
 <div class="card incl"><h4>Included in every plan</h4><ul class="tick two">
-<li>Edge Pro desktop app for Windows</li><li>Session manager, mini panel and hotkeys</li><li>Track mode</li><li>Dashboard, calendar, history and share cards</li><li>Risk planner and compound calculator</li><li>Works offline once activated</li><li>Software updates</li><li>Members-only videos, tips and tricks</li><li>Support and requests</li><li>Your license key by email right after payment</li></ul></div>
+<li>Stake planner with risk amount and minimum-balance check</li><li>Stop-loss and daily-target alerts with sounds</li><li>Track mode: automatic recording and payout alerts</li><li>Mini panel with hotkeys</li><li>Dashboard, calendar and session history</li><li>Risk planner and compound calculator</li><li>Works offline once activated</li><li>Software updates</li><li>Tips and tricks</li><li>Support and one-on-one requests</li><li>Your license key by email after payment is confirmed</li></ul></div>
 </div></section>
 
 <section id="pay" style="display:none"><div class="wrap" style="max-width:820px"><div class="card">
@@ -148,10 +204,14 @@ const CONFIG={
 </div></div></section>
 
 <section id="faq"><div class="wrap" style="max-width:820px"><div class="center"><h2>Questions</h2></div>
-<details><summary>Do I need internet to use Edge Pro?</summary><p>No. Once installed and activated with your license key, Edge Pro works offline. You only need internet to buy, download, renew and check for updates.</p></details>
 <details><summary>Does Edge Pro place trades for me?</summary><p>No. Edge Pro never logs in to your platform or places trades. It tells you the stake from your plan, and Track mode only reads numbers shown on your own screen.</p></details>
+<details><summary>Can I risk only part of my balance?</summary><p>Yes. Set a risk amount smaller than your balance. Sessions, stakes, targets and compounding use only that amount, while your account value is still shown.</p></details>
+<details><summary>What alerts will I get?</summary><p>A stop-loss warning before a stake would take your loss past your limit, and a daily target alert every time today's profit reaches your goal. Each has a popup and a sound you choose, and each keeps reminding you if you choose to continue.</p></details>
+<details><summary>What does the minimum balance check do?</summary><p>It works out the balance your plan needs for the number of trades, wins and platform minimum stake you set. At the start of a session the buttons stay locked until your settings can support the plan.</p></details>
+<details><summary>Do I need internet to use Edge Pro?</summary><p>No. Once installed and activated with your license key, Edge Pro works offline. You only need internet to buy, download and renew.</p></details>
 <details><summary>Which platforms does Track mode work with?</summary><p>It is built around the Pocket Option web layout in a desktop browser. Everything else in the app works with any platform, because you can record results by hand.</p></details>
-<details><summary>How do I pay, and how do I get my license key?</summary><p>Choose a plan, send the amount in USDT to the address shown, then fill in the short form with your email and transaction ID. After the payment is confirmed on the blockchain, your license key and download link are emailed to you. Paste the key into Edge Pro once when you first open it.</p></details>
+<details><summary>Which computers does Edge Pro run on?</summary><p data-platfaq></p></details>
+<details><summary>How do I pay, and how do I get my license key?</summary><p>Choose a plan, send the amount in crypto to the address shown, then fill in the short form with your email and transaction ID. After the payment is confirmed on the blockchain, your license key and download link are emailed to you. Paste the key into Edge Pro once when you first open it.</p></details>
 <details><summary>What happens when a monthly or yearly plan ends?</summary><p>Edge Pro asks for a renewed key. Your history and settings stay safely on your computer, and they are there again as soon as you renew.</p></details>
 <details><summary>Can I switch plans?</summary><p>Yes. Choose the new plan and you will receive a new key to paste into Settings, License.</p></details>
 <details><summary>How do I move to a new computer?</summary><p>Use Settings, Export backup on the old computer, install Edge Pro on the new one, enter your license key and use Import backup.</p></details>
@@ -213,6 +273,17 @@ const CONFIG={
   document.querySelectorAll('[data-plan]').forEach(function(btn){btn.onclick=function(e){e.preventDefault();plan=btn.dataset.plan;
     q('[data-plan-name]').textContent=plans[plan].name;q('[data-plan-usd]').textContent=money(plans[plan].amt);
     var s=q('#pay');s.style.display='block';s.scrollIntoView({behavior:'smooth'});show()}});
+})();
+</script>
+<script>
+(function(){
+  var C=CONFIG,q=function(x){return document.querySelector(x)};
+  var p=q('[data-platform]');if(p)p.textContent=(C.platformText||'Windows app')+' · works offline · your data stays on your computer';
+  var f=q('[data-platfaq]');if(f)f.textContent=C.platformFaq||'';
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e,i){e.style.transitionDelay=((i%4)*70)+'ms';io.observe(e)});
 })();
 </script>
 </body></html>
